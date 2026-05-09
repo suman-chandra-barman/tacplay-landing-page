@@ -196,6 +196,7 @@ const ManagementSections = () => {
                     className="max-h-94 object-center transition duration-700 "
                   />
                 </div>
+                
                 <div className="pb-4 md:pb-6 text-center">
                   <h3 className="text-xl md:text-2xl font-semibold text-white sm:text-[1.7rem]">
                     Manage Matches & Results
