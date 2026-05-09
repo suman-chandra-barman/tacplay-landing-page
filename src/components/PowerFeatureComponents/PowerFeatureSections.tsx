@@ -15,7 +15,7 @@ const powerFeatures = [
       "Create, manage, and organize paintball sessions quickly with an intuitive dashboard built for field owners.",
   },
   {
-    percent: "20%",
+    percent: "40%",
     title: "Higher Player Engagement",
     description:
       "Players can discover fields, join matches, and compete in ranked games that keep them coming back.",
