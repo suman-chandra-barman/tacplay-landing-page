@@ -122,6 +122,15 @@ const Footer = () => {
               <Link href="/cookies" className="text-sm text-secondary underline hover:text-primary">
                 Cookie Settings
               </Link>
+              <Link href="/website-disclaimer" className="text-sm text-secondary underline hover:text-primary">
+                Website Disclaimer
+              </Link>
+              <Link href="/use-policy" className="text-sm text-secondary underline hover:text-primary">
+                Acceptable Use Policy
+              </Link>
+              <Link href="/return-policy" className="text-sm text-secondary underline hover:text-primary">
+                Return Policy
+              </Link>
             </div>
           </div>
         </div>
