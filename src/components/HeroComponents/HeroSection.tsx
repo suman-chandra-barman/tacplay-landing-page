@@ -1,12 +1,13 @@
 /** @format */
 
 import Image from "next/image";
-import { FaApple, FaGooglePlay } from "react-icons/fa";
+import { FaApple } from "react-icons/fa";
 import {
   MotionReveal,
   MotionStagger,
   MotionStaggerItem,
 } from "@/components/CommonComponents/MotionReveal";
+import googlePlay from "../../../public/images/playstore-icon.svg";
 
 const HeroSection = () => {
   return (
@@ -28,7 +29,6 @@ const HeroSection = () => {
 
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="relative mx-auto flex w-full max-w-5xl flex-col items-center text-center">
-
           <MotionReveal delay={0.04} className="mt-6">
             <div className="max-w-6xl gap-2 md:gap-4 text-balance text-lg sm:text-5xl lg:text-6xl xl:text-[4.5rem] font-semibold leading-[1.05] tracking-tight text-white">
               <div className="flex items-center gap-3">
@@ -91,7 +91,12 @@ const HeroSection = () => {
                 className="flex h-14 w-full items-center justify-center gap-3 rounded-2xl border border-white/15 bg-[#0f1222] px-5 text-left text-white shadow-[0_10px_24px_rgba(0,0,0,0.32)] transition-transform duration-200 hover:-translate-y-0.5 hover:bg-[#171b31] sm:w-40"
                 aria-label="Get it on Google Play"
               >
-                <FaGooglePlay className="h-5 w-5" />
+                <Image
+                  src={googlePlay}
+                  alt="Google Play"
+                  width={20}
+                  height={20}
+                />
                 <span className="flex flex-col leading-none">
                   <span className="text-[10px] text-white/70">Get it on</span>
                   <span className="text-xs font-semibold">Google Play</span>
@@ -116,7 +121,6 @@ const HeroSection = () => {
               />
             </div>
           </MotionReveal>
-
         </div>
       </div>
     </section>

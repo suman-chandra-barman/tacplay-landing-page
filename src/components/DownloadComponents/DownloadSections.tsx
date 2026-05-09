@@ -3,7 +3,6 @@
 "use client";
 
 import Image from "next/image";
-import React from "react";
 import SectionHeading from "@/components/CommonComponents/SectionHeading";
 import { MotionReveal } from "@/components/CommonComponents/MotionReveal";
 
@@ -56,28 +55,12 @@ const DownloadSections = () => {
               className="inline-flex items-center gap-3 rounded-xl border border-white/10 bg-white/5 px-5 py-3 backdrop-blur-sm transition-all duration-200 hover:bg-white/10 hover:border-white/20"
             >
               {/* Google Play Icon SVG */}
-              <svg
-                className="h-7 w-7 flex-shrink-0"
-                viewBox="0 0 24 24"
-                xmlns="http://www.w3.org/2000/svg"
-              >
-                <path
-                  d="M3.18 23.76c.37.2.8.2 1.19 0l11.6-6.71-2.5-2.5-10.29 9.21z"
-                  fill="#EA4335"
-                />
-                <path
-                  d="M22.16 10.39L19.5 8.87l-2.73 2.73 2.73 2.73 2.69-1.54a1.5 1.5 0 000-2.4z"
-                  fill="#FBBC04"
-                />
-                <path
-                  d="M2.05 1.24A1.5 1.5 0 002 1.8v20.4c0 .19.02.38.07.55L13.43 12 2.05 1.24z"
-                  fill="#4285F4"
-                />
-                <path
-                  d="M13.43 12L4.37.24C4 .04 3.56.05 3.18.24L13.43 12l2.36-2.36-2.36-2.36V12z"
-                  fill="#34A853"
-                />
-              </svg>
+              <Image
+                src="/images/playstore-icon.svg"
+                alt="Google Play"
+                width={20}
+                height={20}
+              />
               <div className="text-left">
                 <div className="text-[10px] leading-none text-white/60">
                   Get it on
@@ -115,8 +98,6 @@ const DownloadSections = () => {
                 priority
                 className="relative z-10 w-full object-contain drop-shadow-2xl"
               />
-
-              
             </div>
           </div>
         </MotionReveal>

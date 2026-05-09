@@ -15,11 +15,11 @@ import {
 
 const testimonials = [
   {
-    name: "Jhon Marcel",
-    location: "Miami, Florida",
+    name: "Diego",
+    location: "Madrid, España",
     quote:
       "The ranking system and match tracking features are what make this platform stand out. It brings a competitive edge that was missing before. Players stay engaged, and every match actually feels meaningful.",
-    avatar: "JM",
+    avatar: "DV",
     avatarTone:
       "bg-[linear-gradient(135deg,rgba(242,199,150,1)_0%,rgba(114,72,31,1)_100%)]",
     cardTone:
@@ -27,11 +27,11 @@ const testimonials = [
     faded: true,
   },
   {
-    name: "Mia Carter",
-    location: "Austin, Texas",
+    name: "Carolina",
+    location: "Valencia, España",
     quote:
       "Booking a session, finding a squad, and jumping into ranked play all feel connected. It is the first paintball app that actually feels built for competitive communities.",
-    avatar: "MC",
+    avatar: "CL",
     avatarTone:
       "bg-[linear-gradient(135deg,rgba(242,199,150,1)_0%,rgba(114,72,31,1)_100%)]",
     cardTone:
@@ -39,11 +39,11 @@ const testimonials = [
     faded: false,
   },
   {
-    name: "Kai Thompson",
-    location: "Lisbon, Portugal",
+    name: "José Luis",
+    location: "Sevilla, España",
     quote:
       "The live match flow makes it easy to keep momentum going between events. Everyone knows where they stand, and that changes the energy around every match.",
-    avatar: "KT",
+    avatar: "JL",
     avatarTone:
       "bg-[linear-gradient(135deg,rgba(242,199,150,1)_0%,rgba(114,72,31,1)_100%)]",
     cardTone:
@@ -51,11 +51,11 @@ const testimonials = [
     faded: true,
   },
   {
-    name: "Noah Bennett",
-    location: "Denver, Colorado",
+    name: "Marina",
+    location: "Bilbao, España",
     quote:
       "The arena discovery tools and ranking ladder give casual players a reason to stay, and competitive players a reason to come back. It feels polished and useful.",
-    avatar: "NB",
+    avatar: "MG",
     avatarTone:
       "bg-[linear-gradient(135deg,rgba(246,210,160,1)_0%,rgba(137,82,28,1)_100%)]",
     cardTone:
@@ -63,8 +63,8 @@ const testimonials = [
     faded: true,
   },
   {
-    name: "Elena Brooks",
-    location: "Manchester, UK",
+    name: "Elena Broto",
+    location: "Zaragoza, España",
     quote:
       "The experience feels social without losing the intensity of competition. Scheduling, tracking, and ranking are all in one place, which is exactly what the sport needed.",
     avatar: "EB",
@@ -75,8 +75,8 @@ const testimonials = [
     faded: false,
   },
   {
-    name: "Adrian Vega",
-    location: "Madrid, Spain",
+    name: "Adrián Vega",
+    location: "Málaga, España",
     quote:
       "It is rare to see a sports product handle community, competition, and discovery this cleanly. The layout makes it very easy to get people into matches fast.",
     avatar: "AV",
