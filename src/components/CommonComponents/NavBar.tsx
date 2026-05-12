@@ -16,7 +16,7 @@ import {
 } from "@/components/ui/dialog";
 
 const navItems = [
-  { label: "Home", href: "/#home" },
+  { label: "Home Page", href: "/#home" },
   { label: "Features", href: "/#features" },
   { label: "How It Works", href: "/#how-it-works" },
   { label: "About", href: "/#about" },

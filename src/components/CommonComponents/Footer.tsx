@@ -41,7 +41,7 @@ const Footer = () => {
         {/* Nav links centered */}
         <nav className="mt-8 flex flex-wrap justify-center gap-8">
           <Link href="#home" className="text-secondary hover:text-primary">
-            Home
+            Home Page
           </Link>
           <Link href="#features" className="text-secondary hover:text-primary">
             Features
