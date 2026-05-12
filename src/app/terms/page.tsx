@@ -311,10 +311,6 @@ function createSectionId(title: string) {
     .replace(/^-+|-+$/g, "");
 }
 
-function stripSectionNumber(title: string) {
-  return title.replace(/^\d+\.\s*/, "");
-}
-
 function buildSections(text: string): Section[] {
   const firstSectionIndex = text.indexOf("1. OUR SERVICES");
   const startIndex = text.indexOf("1. OUR SERVICES", firstSectionIndex + 1);
@@ -409,7 +405,7 @@ export default function TermsOfServicePage() {
                   <li key={section.id}>
                     <a
                       href={`#${section.id}`}
-                      className="inline-block text-secondary transition-colors hover:text-primary"
+                      className="inline-block border-b border-transparent pb-0.5 text-secondary underline decoration-white/25 decoration-1 underline-offset-4 transition-colors hover:border-primary/40 hover:text-primary hover:decoration-primary"
                     >
                       {section.title}
                     </a>
@@ -425,8 +421,8 @@ export default function TermsOfServicePage() {
                   id={section.id}
                   className="scroll-mt-24 space-y-4"
                 >
-                  <h2 className="sr-only">
-                    {stripSectionNumber(section.title)}
+                  <h2 className="text-2xl font-bold text-white">
+                    {section.title}
                   </h2>
                   <div className="space-y-4">
                     {splitParagraphs(section.body).map((paragraph) => (
