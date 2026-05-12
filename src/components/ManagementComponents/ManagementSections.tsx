@@ -3,12 +3,7 @@
 "use client";
 
 import Image from "next/image";
-import {
-  ResponsiveContainer,
-  PieChart,
-  Pie,
-  Cell,
-} from "recharts";
+import { ResponsiveContainer, PieChart, Pie, Cell } from "recharts";
 
 import SectionHeading from "@/components/CommonComponents/SectionHeading";
 import {
@@ -16,7 +11,6 @@ import {
   MotionStagger,
   MotionStaggerItem,
 } from "@/components/CommonComponents/MotionReveal";
-
 
 const sessionPerformanceData = [
   { name: "Active Sessions", value: 42, fill: "#c80e18" },
@@ -74,7 +68,9 @@ const ManagementSections = () => {
                     Manage Your Field Dashboard
                   </h3>
                   <p className="mx-auto mt-2 max-w-md text-sm leading-5 text-[#8f95b7] sm:text-[15px]">
-                    Access a powerful dashboard to monitor bookings, sessions, and revenue in real time.Track performance and manage your paintball operations effortlessly.
+                    Access a powerful dashboard to monitor bookings, sessions,
+                    and revenue in real time.Track performance and manage your
+                    paintball operations effortlessly.
                   </p>
                 </div>
               </article>
@@ -126,8 +122,8 @@ const ManagementSections = () => {
                   Monitor Session Performance
                 </h3>
                 <p className="mx-auto mt-2 max-w-sm text-center text-sm leading-5 text-[#8f95b7] sm:text-[15px]">
-                  View session distribution, match types, and participation levels
-                  to keep your field running smoothly.
+                  View session distribution, match types, and participation
+                  levels to keep your field running smoothly.
                 </p>
 
                 <div className="relative mt-8 flex items-center justify-center">
@@ -202,7 +198,9 @@ const ManagementSections = () => {
                     Manage Matches & Results
                   </h3>
                   <p className="mx-auto mt-2 max-w-md text-sm leading-5 text-[#8f95b7] sm:text-[15px]">
-                    Access a powerful dashboard to monitor bookings, sessions, and revenue in real time. Track performance and manage your paintball operations effortlessly.
+                    Access a powerful dashboard to monitor bookings, sessions,
+                    and revenue in real time. Track performance and manage your
+                    paintball operations effortlessly.
                   </p>
                 </div>
               </article>
