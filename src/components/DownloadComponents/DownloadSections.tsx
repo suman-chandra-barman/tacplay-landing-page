@@ -6,7 +6,7 @@ import Image from "next/image";
 import SectionHeading from "@/components/CommonComponents/SectionHeading";
 import { MotionReveal } from "@/components/CommonComponents/MotionReveal";
 
-const DownloadSections = () => {
+const DownloadSections = ({ dict }: { dict: any }) => {
   return (
     <section
       id="download"
@@ -16,8 +16,8 @@ const DownloadSections = () => {
         {/* Heading */}
         <MotionReveal>
           <SectionHeading
-            title="Download TACPLAY & Start Competing Today"
-            description="Discover paintball fields, book sessions instantly, compete in ranked matches, and track your performance — all in one powerful platform."
+            title={dict.title}
+            description={dict.description}
             className="text-center"
             descriptionClassName="mx-auto"
           />
@@ -41,10 +41,10 @@ const DownloadSections = () => {
               </svg>
               <div className="text-left">
                 <div className="text-[10px] leading-none text-white/60">
-                  Download on the
+                  {dict.download_on}
                 </div>
                 <div className="mt-0.5 text-sm font-semibold leading-none text-white">
-                  App Store
+                  {dict.app_store}
                 </div>
               </div>
             </a>
@@ -63,10 +63,10 @@ const DownloadSections = () => {
               />
               <div className="text-left">
                 <div className="text-[10px] leading-none text-white/60">
-                  Get it on
+                  {dict.get_it_on}
                 </div>
                 <div className="mt-0.5 text-sm font-semibold leading-none text-white">
-                  Google Play
+                  {dict.google_play}
                 </div>
               </div>
             </a>

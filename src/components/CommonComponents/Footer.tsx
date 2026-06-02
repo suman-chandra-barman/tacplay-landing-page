@@ -1,17 +1,23 @@
 /** @format */
 
+"use client";
+
 import Image from "next/image";
 import Link from "next/link";
 import React from "react";
+import { usePathname } from "next/navigation";
 import { FaYoutube, FaInstagram, FaTiktok } from "react-icons/fa";
 
-const Footer = () => {
+const Footer = ({ dict, navDict }: { dict?: any; navDict?: any }) => {
+  const pathname = usePathname();
+  const currentLocale = pathname?.split("/")[1] || "en";
+
   return (
     <footer id="contact" className=" bg-transparent py-4 md:py-8">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Top section: Logo + Tagline centered */}
         <div className="flex flex-col items-center gap-4 text-center">
-          <Link href="#home" className="flex items-center gap-3">
+          <Link href={`/${currentLocale}/#home`} className="flex items-center gap-3">
             <Image
               src="/Tacplay-logo-2.png"
               alt="Tacplay"
@@ -22,9 +28,8 @@ const Footer = () => {
           </Link>
 
           <p className="max-w-xl text-sm text-secondary">
-            Bringing together players and field owners to create a stronger,
-            more competitive paintball community through technology-driven
-            solutions and seamless experiences
+            {dict?.tagline ||
+              "Bringing together players and field owners to create a stronger, more competitive paintball community through technology-driven solutions and seamless experiences"}
           </p>
         </div>
         {/* contact information */}
@@ -40,23 +45,23 @@ const Footer = () => {
 
         {/* Nav links centered */}
         <nav className="mt-8 flex flex-wrap justify-center gap-8">
-          <Link href="#home" className="text-secondary hover:text-primary">
-            Home Page
+          <Link href={`/${currentLocale}/#home`} className="text-secondary hover:text-primary">
+            {navDict?.home || "Home Page"}
           </Link>
-          <Link href="#features" className="text-secondary hover:text-primary">
-            Features
+          <Link href={`/${currentLocale}/#features`} className="text-secondary hover:text-primary">
+            {navDict?.features || "Features"}
           </Link>
           <Link
-            href="#how-it-works"
+            href={`/${currentLocale}/#how-it-works`}
             className="text-secondary hover:text-primary"
           >
-            How it works
+            {navDict?.how_it_works || "How it works"}
           </Link>
-          <Link href="#about" className="text-secondary hover:text-primary">
-            About
+          <Link href={`/${currentLocale}/#about`} className="text-secondary hover:text-primary">
+            {navDict?.about || "About"}
           </Link>
-          <Link href="#contact" className="text-secondary hover:text-primary">
-            Contact Us
+          <Link href={`/${currentLocale}/#contact`} className="text-secondary hover:text-primary">
+            {navDict?.contact || "Contact Us"}
           </Link>
         </nav>
 
@@ -73,7 +78,9 @@ const Footer = () => {
               height={34}
               className="object-contain"
             />
-            <p className="text-sm text-secondary">© 2026 TACPLAY. All rights reserved.</p>
+            <p className="text-sm text-secondary">
+              {dict?.copyright || "© 2026 TACPLAY. All rights reserved."}
+            </p>
           </div>
 
           <div className="flex items-center gap-6">
@@ -110,26 +117,26 @@ const Footer = () => {
             </div>
 
             <div className="flex flex-wrap justify-center gap-x-6 gap-y-2">
-              <Link href="/privacy" className="text-sm text-secondary underline hover:text-primary">
-                Privacy Policy
+              <Link href={`/${currentLocale}/privacy`} className="text-sm text-secondary underline hover:text-primary">
+                {dict?.privacy || "Privacy Policy"}
               </Link>
-              <Link href="/terms" className="text-sm text-secondary underline hover:text-primary">
-                Terms of Service
+              <Link href={`/${currentLocale}/terms`} className="text-sm text-secondary underline hover:text-primary">
+                {dict?.terms || "Terms of Service"}
               </Link>
-              <Link href="/owner" className="text-sm text-secondary underline hover:text-primary">
-                Owner Agreement
+              <Link href={`/${currentLocale}/owner`} className="text-sm text-secondary underline hover:text-primary">
+                {dict?.owner_agreement || "Owner Agreement"}
               </Link>
-              <Link href="/cookies" className="text-sm text-secondary underline hover:text-primary">
-                Cookie Settings
+              <Link href={`/${currentLocale}/cookies`} className="text-sm text-secondary underline hover:text-primary">
+                {dict?.cookies || "Cookie Settings"}
               </Link>
-              <Link href="/website-disclaimer" className="text-sm text-secondary underline hover:text-primary">
-                Website Disclaimer
+              <Link href={`/${currentLocale}/website-disclaimer`} className="text-sm text-secondary underline hover:text-primary">
+                {dict?.disclaimer || "Website Disclaimer"}
               </Link>
-              <Link href="/use-policy" className="text-sm text-secondary underline hover:text-primary">
-                Acceptable Use Policy
+              <Link href={`/${currentLocale}/use-policy`} className="text-sm text-secondary underline hover:text-primary">
+                {dict?.use_policy || "Acceptable Use Policy"}
               </Link>
-              <Link href="/return-policy" className="text-sm text-secondary underline hover:text-primary">
-                Return Policy
+              <Link href={`/${currentLocale}/return-policy`} className="text-sm text-secondary underline hover:text-primary">
+                {dict?.return_policy || "Return Policy"}
               </Link>
             </div>
           </div>

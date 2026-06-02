@@ -7,33 +7,6 @@ import {
   MotionStaggerItem,
 } from "@/components/CommonComponents/MotionReveal";
 
-const powerFeatures = [
-  {
-    percent: "95%",
-    title: "Faster Session Management",
-    description:
-      "Create, manage, and organize paintball sessions quickly with an intuitive dashboard built for field owners.",
-  },
-  {
-    percent: "40%",
-    title: "Higher Player Engagement",
-    description:
-      "Players can discover fields, join matches, and compete in ranked games that keep them coming back.",
-  },
-  {
-    percent: "55%",
-    title: "Improved Booking Efficiency",
-    description:
-      "Automated booking and session scheduling helps fields manage reservations without manual work.",
-  },
-  {
-    percent: "100%",
-    title: "Verified Match Results",
-    description:
-      "Match results are securely submitted by field owners to ensure fair rankings and trusted competition.",
-  },
-];
-
 interface GradientCardProps {
   percentage: string;
   title: string;
@@ -82,7 +55,7 @@ function GradientCard({ percentage, title, description }: GradientCardProps) {
   );
 }
 
-const PowerFeatureSections = () => {
+const PowerFeatureSections = ({ dict }: { dict: any }) => {
   return (
     <section className="relative w-full overflow-hidden py-16 sm:py-20 lg:py-28">
       <div
@@ -93,15 +66,15 @@ const PowerFeatureSections = () => {
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <MotionReveal>
           <SectionHeading
-            title="Built to Power the Future of Competitive Paintball"
-            description="A platform designed to simplify field management, improve match organization, and connect paintball players around the world."
+            title={dict.title}
+            description={dict.description}
             className="max-w-4xl text-center"
             descriptionClassName="max-w-3xl mx-auto"
           />
         </MotionReveal>
 
         <MotionStagger className="mt-12 grid gap-4 sm:mt-14 sm:grid-cols-2 lg:grid-cols-4 lg:gap-5">
-          {powerFeatures.map((feature) => (
+          {dict.items.map((feature: any) => (
             <MotionStaggerItem key={feature.title} className="h-full">
               <GradientCard
                 percentage={feature.percent}

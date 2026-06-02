@@ -17,7 +17,7 @@ const sessionPerformanceData = [
   { name: "Queued Sessions", value: 26, fill: "#f3cf06" },
 ];
 
-const ManagementSections = () => {
+const ManagementSections = ({ dict }: { dict: any }) => {
   return (
     <section
       id="about"
@@ -35,8 +35,8 @@ const ManagementSections = () => {
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <MotionReveal>
           <SectionHeading
-            title="How TACPLAY Simplifies Paintball Management"
-            description="From hosting sessions to managing bookings and tracking performance, TACPLAY gives field owners and players everything they need in one platform."
+            title={dict.title}
+            description={dict.description}
             className="max-w-4xl text-center"
             descriptionClassName="max-w-3xl mx-auto"
           />
@@ -55,7 +55,7 @@ const ManagementSections = () => {
                 <div className="relative p-2 rounded-xl bg-black border-t border-l border-r border-gray-700 aspect-video w-full overflow-hidden">
                   <Image
                     src="/images/paintball-management-1.svg"
-                    alt="Manage Your Field Dashboard"
+                    alt={dict.card1_title}
                     width={2000}
                     height={3000}
                     sizes="(max-width: 1024px) 100vw, 58vw"
@@ -65,12 +65,10 @@ const ManagementSections = () => {
                 </div>
                 <div className="text-center ">
                   <h3 className="text-xl md:text-2xl font-semibold text-white sm:text-[1.7rem]">
-                    Manage Your Field Dashboard
+                    {dict.card1_title}
                   </h3>
                   <p className="mx-auto mt-2 max-w-md text-sm leading-5 text-[#8f95b7] sm:text-[15px]">
-                    Access a powerful dashboard to monitor bookings, sessions,
-                    and revenue in real time.Track performance and manage your
-                    paintball operations effortlessly.
+                    {dict.card1_desc}
                   </p>
                 </div>
               </article>
@@ -88,18 +86,17 @@ const ManagementSections = () => {
               <article className="h-full overflow-hidden rounded-[calc(1.7rem-1.5px)] bg-[linear-gradient(180deg,rgba(12,15,30,0.98)_0%,rgba(8,9,18,0.98)_100%)] pt-4 shadow-[0_20px_56px_rgba(0,0,0,0.5)] sm:pt-5">
                 <div className="text-center">
                   <h3 className="text-xl md:text-2xl font-semibold text-white sm:text-[1.7rem]">
-                    Track Booking Activity
+                    {dict.card2_title}
                   </h3>
                   <p className="mx-auto mt-2 max-w-md text-sm leading-5 text-[#8f95b7] sm:text-[15px]">
-                    Analyze where your bookings come from and understand player
-                    activity to improve field performance and engagement.
+                    {dict.card2_desc}
                   </p>
                 </div>
 
                 <div className="mt-22 ml-8 md:ml-16 overflow-hidden rounded-[1.2rem]  bg-[#0a0d1b] ">
                   <Image
                     src="/images/paintball-management-2.png"
-                    alt="Booking Trends Graph"
+                    alt={dict.card2_title}
                     width={9000}
                     height={9000}
                     className="object-cover object-center"
@@ -119,11 +116,10 @@ const ManagementSections = () => {
             >
               <article className="h-full overflow-hidden rounded-[calc(1.7rem-1.5px)] bg-[linear-gradient(180deg,rgba(12,15,30,0.98)_0%,rgba(8,9,18,0.98)_100%)] p-4 shadow-[0_20px_56px_rgba(0,0,0,0.5)] sm:p-5">
                 <h3 className="text-center text-xl md:text-2xl font-semibold leading-tight text-white sm:text-[1.7rem]">
-                  Monitor Session Performance
+                  {dict.card3_title}
                 </h3>
                 <p className="mx-auto mt-2 max-w-sm text-center text-sm leading-5 text-[#8f95b7] sm:text-[15px]">
-                  View session distribution, match types, and participation
-                  levels to keep your field running smoothly.
+                  {dict.card3_desc}
                 </p>
 
                 <div className="relative mt-8 flex items-center justify-center">
@@ -154,7 +150,7 @@ const ManagementSections = () => {
                       68
                     </p>
                     <p className="mt-2 text-lg font-medium leading-none text-white sm:text-xl">
-                      Sessions
+                      {dict.sessions}
                     </p>
                   </div>
 
@@ -186,7 +182,7 @@ const ManagementSections = () => {
                 <div className="relative  aspect-video max-h-95 w-full overflow-hidden rounded-xl">
                   <Image
                     src="/images/paintball-management3.png"
-                    alt="Manage Matches and Results"
+                    alt={dict.card4_title}
                     fill
                     sizes="(max-width: 600px) 100vw, 66vw"
                     className="max-h-94 object-center transition duration-700 "
@@ -195,12 +191,10 @@ const ManagementSections = () => {
 
                 <div className="pb-4 md:pb-6 text-center">
                   <h3 className="text-xl md:text-2xl font-semibold text-white sm:text-[1.7rem]">
-                    Manage Matches & Results
+                    {dict.card4_title}
                   </h3>
                   <p className="mx-auto mt-2 max-w-md text-sm leading-5 text-[#8f95b7] sm:text-[15px]">
-                    Access a powerful dashboard to monitor bookings, sessions,
-                    and revenue in real time. Track performance and manage your
-                    paintball operations effortlessly.
+                    {dict.card4_desc}
                   </p>
                 </div>
               </article>

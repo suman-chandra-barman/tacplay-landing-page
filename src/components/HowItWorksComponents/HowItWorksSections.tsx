@@ -7,28 +7,7 @@ import {
   MotionStaggerItem,
 } from "@/components/CommonComponents/MotionReveal";
 
-const steps = [
-  {
-    number: "1",
-    title: "Create & Verify",
-    description:
-      "Start by creating your account and setting up your profile. Upload required details and get verified to unlock full platform access. Once approved, you’re ready to explore matches, teams, and fields.",
-  },
-  {
-    number: "2",
-    title: "Subscribe & Access",
-    description:
-      "Choose your plan to unlock features like ranked matches and team creation. Browse available sessions, join a team, and book your slot. Premium users get access to rankings, advanced stats, and priority features.",
-  },
-  {
-    number: "3",
-    title: "Play and Rank up",
-    description:
-      "Join your scheduled match and play at your selected field. Field owners submit match results, and rankings update automatically. Track your performance, match history, and leaderboard progress in real-time.",
-  },
-];
-
-const HowItWorksSections = () => {
+const HowItWorksSections = ({ dict }: { dict: any }) => {
   return (
     <section
       id="how-it-works"
@@ -38,8 +17,8 @@ const HowItWorksSections = () => {
 
        <MotionReveal>
           <SectionHeading
-            title="How It Works"
-            description="A simple flow to connect players, field owners, and teams without adding extra friction to the process."
+            title={dict.title}
+            description={dict.description}
             className="max-w-4xl text-center"
             descriptionClassName="mx-auto"
           />
@@ -62,8 +41,8 @@ const HowItWorksSections = () => {
           />
 
           <MotionStagger className="grid gap-12 md:grid-cols-3 md:gap-6">
-            {steps.map((step) => (
-              <MotionStaggerItem key={step.number} className="relative text-center">
+            {dict.steps.map((step: any, index: number) => (
+              <MotionStaggerItem key={index} className="relative text-center">
 
                 {/* Circle */}
                 <div className="relative z-10 mb-6 flex justify-center">
@@ -74,7 +53,7 @@ const HowItWorksSections = () => {
                       boxShadow: "0 0 0 3px #1a1a1a, 0 0 0 5px #b01818",
                     }}
                   >
-                    {step.number}
+                    {index + 1}
                   </div>
                 </div>
 

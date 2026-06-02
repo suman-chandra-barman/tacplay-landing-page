@@ -9,7 +9,7 @@ import {
 } from "@/components/CommonComponents/MotionReveal";
 import googlePlay from "../../../public/images/playstore-icon.svg";
 
-const HeroSection = () => {
+const HeroSection = ({ dict }: { dict: any }) => {
   return (
     <section
       id="home"
@@ -31,8 +31,8 @@ const HeroSection = () => {
         <div className="relative mx-auto flex w-full max-w-5xl flex-col items-center text-center">
           <MotionReveal delay={0.04} className="mt-6">
             <div className="max-w-6xl gap-2 md:gap-4 text-balance text-lg sm:text-5xl lg:text-6xl xl:text-[4.5rem] font-semibold leading-[1.05] tracking-tight text-white">
-              <div className="flex items-center gap-3">
-                Where{" "}
+              <div className="flex items-center justify-center gap-3 flex-wrap">
+                {dict.title_part1}{" "}
                 <Image
                   src="/images/hero-name1.png"
                   alt="Paintball"
@@ -41,16 +41,15 @@ const HeroSection = () => {
                   priority
                   className="h-10 w-22 md:h-18 md:w-44 lg:h-30 lg:w-52"
                 />{" "}
-                Players Find Fields
+                {dict.title_part2}
               </div>
-              and Fields Find Players
+              {dict.title_part3}
             </div>
           </MotionReveal>
 
           <MotionReveal delay={0.1} className="mt-5 max-w-2xl">
             <p className="text-sm leading-relaxed text-[#a7abc6] sm:text-base lg:text-lg">
-              Discover arenas, host sessions, book matches, and compete in
-              ranked play all in one global platform.
+              {dict.subtitle}
             </p>
           </MotionReveal>
 
@@ -80,8 +79,8 @@ const HeroSection = () => {
               >
                 <FaApple className="h-5 w-5" />
                 <span className="flex flex-col leading-none">
-                  <span className="text-[10px] text-white/70">Download on</span>
-                  <span className="text-xs font-semibold">App Store</span>
+                  <span className="text-[10px] text-white/70">{dict.download_on}</span>
+                  <span className="text-xs font-semibold">{dict.app_store}</span>
                 </span>
               </a>
             </MotionStaggerItem>
@@ -98,8 +97,8 @@ const HeroSection = () => {
                   height={20}
                 />
                 <span className="flex flex-col leading-none">
-                  <span className="text-[10px] text-white/70">Get it on</span>
-                  <span className="text-xs font-semibold">Google Play</span>
+                  <span className="text-[10px] text-white/70">{dict.get_it_on}</span>
+                  <span className="text-xs font-semibold">{dict.google_play}</span>
                 </span>
               </a>
             </MotionStaggerItem>

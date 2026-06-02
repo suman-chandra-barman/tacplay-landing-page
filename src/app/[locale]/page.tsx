@@ -9,20 +9,28 @@ import FormFindingSections from "@/components/FormFindingComponents/FormFindingS
 import CompetetivePaintballSections from "@/components/CompetetivePaintballComponents/CompetetivePaintballSections";
 import BannerSections from "@/components/BannerComponents/BannerSections";
 import HowItWorksSections from "@/components/HowItWorksComponents/HowItWorksSections";
+import { getDictionary } from "@/lib/dictionaries";
 
+export default async function Home({
+  params,
+}: {
+  params: Promise<{ locale: string }> | { locale: string };
+}) {
+  const resolvedParams = await params;
+  const locale = resolvedParams?.locale || "en";
+  const dict = await getDictionary(locale);
 
-export default function Home() {
   return (
     <main className="w-full overflow-x-clip">
-      <HeroSection />
-      <FeaturesSections />
-      <HowItWorksSections />
-      <ManagementSections />
-      <PowerFeatureSections />
-      <FormFindingSections />
+      <HeroSection dict={dict.hero} />
+      <FeaturesSections dict={dict.features} />
+      <HowItWorksSections dict={dict.how_it_works} />
+      <ManagementSections dict={dict.management} />
+      <PowerFeatureSections dict={dict.power_features} />
+      <FormFindingSections dict={dict.form_finding} />
       <BannerSections />  
-      <CompetetivePaintballSections />
-      <DownloadSections />
+      <CompetetivePaintballSections dict={dict.competitive} />
+      <DownloadSections dict={dict.download} />
     </main>
   );
 }

@@ -3,7 +3,6 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-
 import { ArrowLeft, ArrowRight, Quote } from "lucide-react";
 
 import SectionHeading from "@/components/CommonComponents/SectionHeading";
@@ -13,88 +12,58 @@ import {
   MotionStaggerItem,
 } from "@/components/CommonComponents/MotionReveal";
 
-const testimonials = [
+const styleConfigs = [
   {
-    name: "Diego",
-    location: "Madrid, España",
-    quote:
-      "The ranking system and match tracking features are what make this platform stand out. It brings a competitive edge that was missing before. Players stay engaged, and every match actually feels meaningful.",
-    avatar: "DV",
-    avatarTone:
-      "bg-[linear-gradient(135deg,rgba(242,199,150,1)_0%,rgba(114,72,31,1)_100%)]",
-    cardTone:
-      "border-white/10 bg-[linear-gradient(180deg,rgba(16,18,30,0.98)_0%,rgba(10,11,18,0.98)_100%)]",
+    avatarTone: "bg-[linear-gradient(135deg,rgba(242,199,150,1)_0%,rgba(114,72,31,1)_100%)]",
+    cardTone: "border-white/10 bg-[linear-gradient(180deg,rgba(16,18,30,0.98)_0%,rgba(10,11,18,0.98)_100%)]",
     faded: true,
+    avatar: "DV"
   },
   {
-    name: "Carolina",
-    location: "Valencia, España",
-    quote:
-      "Booking a session, finding a squad, and jumping into ranked play all feel connected. It is the first paintball app that actually feels built for competitive communities.",
-    avatar: "CL",
-    avatarTone:
-      "bg-[linear-gradient(135deg,rgba(242,199,150,1)_0%,rgba(114,72,31,1)_100%)]",
-    cardTone:
-      "border-white/10 bg-[linear-gradient(180deg,rgba(18,20,35,0.98)_0%,rgba(9,10,17,0.98)_100%)] shadow-[0_24px_70px_rgba(0,0,0,0.34)]",
+    avatarTone: "bg-[linear-gradient(135deg,rgba(242,199,150,1)_0%,rgba(114,72,31,1)_100%)]",
+    cardTone: "border-white/10 bg-[linear-gradient(180deg,rgba(18,20,35,0.98)_0%,rgba(9,10,17,0.98)_100%)] shadow-[0_24px_70px_rgba(0,0,0,0.34)]",
     faded: false,
+    avatar: "CL"
   },
   {
-    name: "José Luis",
-    location: "Sevilla, España",
-    quote:
-      "The live match flow makes it easy to keep momentum going between events. Everyone knows where they stand, and that changes the energy around every match.",
-    avatar: "JL",
-    avatarTone:
-      "bg-[linear-gradient(135deg,rgba(242,199,150,1)_0%,rgba(114,72,31,1)_100%)]",
-    cardTone:
-      "border-white/10 bg-[linear-gradient(180deg,rgba(16,18,30,0.98)_0%,rgba(10,11,18,0.98)_100%)]",
+    avatarTone: "bg-[linear-gradient(135deg,rgba(242,199,150,1)_0%,rgba(114,72,31,1)_100%)]",
+    cardTone: "border-white/10 bg-[linear-gradient(180deg,rgba(16,18,30,0.98)_0%,rgba(10,11,18,0.98)_100%)]",
     faded: true,
+    avatar: "JL"
   },
   {
-    name: "Marina",
-    location: "Bilbao, España",
-    quote:
-      "The arena discovery tools and ranking ladder give casual players a reason to stay, and competitive players a reason to come back. It feels polished and useful.",
-    avatar: "MG",
-    avatarTone:
-      "bg-[linear-gradient(135deg,rgba(246,210,160,1)_0%,rgba(137,82,28,1)_100%)]",
-    cardTone:
-      "border-white/10 bg-[linear-gradient(180deg,rgba(18,20,35,0.98)_0%,rgba(8,9,15,0.98)_100%)] shadow-[0_24px_70px_rgba(0,0,0,0.28)]",
+    avatarTone: "bg-[linear-gradient(135deg,rgba(246,210,160,1)_0%,rgba(137,82,28,1)_100%)]",
+    cardTone: "border-white/10 bg-[linear-gradient(180deg,rgba(18,20,35,0.98)_0%,rgba(8,9,15,0.98)_100%)] shadow-[0_24px_70px_rgba(0,0,0,0.28)]",
     faded: true,
+    avatar: "MG"
   },
   {
-    name: "Elena Broto",
-    location: "Zaragoza, España",
-    quote:
-      "The experience feels social without losing the intensity of competition. Scheduling, tracking, and ranking are all in one place, which is exactly what the sport needed.",
-    avatar: "EB",
-    avatarTone:
-      "bg-[linear-gradient(135deg,rgba(242,199,150,1)_0%,rgba(114,72,31,1)_100%)]",
-    cardTone:
-      "border-white/10 bg-[linear-gradient(180deg,rgba(18,20,35,0.98)_0%,rgba(9,10,17,0.98)_100%)] shadow-[0_24px_70px_rgba(0,0,0,0.34)]",
+    avatarTone: "bg-[linear-gradient(135deg,rgba(242,199,150,1)_0%,rgba(114,72,31,1)_100%)]",
+    cardTone: "border-white/10 bg-[linear-gradient(180deg,rgba(18,20,35,0.98)_0%,rgba(9,10,17,0.98)_100%)] shadow-[0_24px_70px_rgba(0,0,0,0.34)]",
     faded: false,
+    avatar: "EB"
   },
   {
-    name: "Adrián Vega",
-    location: "Málaga, España",
-    quote:
-      "It is rare to see a sports product handle community, competition, and discovery this cleanly. The layout makes it very easy to get people into matches fast.",
-    avatar: "AV",
-    avatarTone:
-      "bg-[linear-gradient(135deg,rgba(246,210,160,1)_0%,rgba(137,82,28,1)_100%)]",
-    cardTone:
-      "border-white/10 bg-[linear-gradient(180deg,rgba(16,18,30,0.98)_0%,rgba(10,11,18,0.98)_100%)]",
+    avatarTone: "bg-[linear-gradient(135deg,rgba(246,210,160,1)_0%,rgba(137,82,28,1)_100%)]",
+    cardTone: "border-white/10 bg-[linear-gradient(180deg,rgba(16,18,30,0.98)_0%,rgba(10,11,18,0.98)_100%)]",
     faded: true,
-  },
+    avatar: "AV"
+  }
 ];
 
-const CompetetivePaintballSections = () => {
+const CompetetivePaintballSections = ({ dict }: { dict: any }) => {
   const [activeIndex, setActiveIndex] = useState(1);
   const [hasInteracted, setHasInteracted] = useState(false);
   const itemRefs = useRef<Array<HTMLElement | null>>([]);
 
+  const testimonials = (dict.testimonials || []).map((t: any, idx: number) => ({
+    ...t,
+    ...styleConfigs[idx % styleConfigs.length],
+  }));
+
   const getCardState = (index: number) => {
     const total = testimonials.length;
+    if (total === 0) return "";
     const relativeIndex = (index - activeIndex + total) % total;
 
     if (relativeIndex === 0) {
@@ -113,7 +82,7 @@ const CompetetivePaintballSections = () => {
   };
 
   useEffect(() => {
-    if (!hasInteracted) {
+    if (!hasInteracted || testimonials.length === 0) {
       return;
     }
 
@@ -122,9 +91,10 @@ const CompetetivePaintballSections = () => {
       block: "nearest",
       inline: "center",
     });
-  }, [activeIndex, hasInteracted]);
+  }, [activeIndex, hasInteracted, testimonials.length]);
 
   const goToPrevious = () => {
+    if (testimonials.length === 0) return;
     setHasInteracted(true);
     setActiveIndex(
       (current) => (current - 1 + testimonials.length) % testimonials.length,
@@ -132,6 +102,7 @@ const CompetetivePaintballSections = () => {
   };
 
   const goToNext = () => {
+    if (testimonials.length === 0) return;
     setHasInteracted(true);
     setActiveIndex((current) => (current + 1) % testimonials.length);
   };
@@ -147,8 +118,8 @@ const CompetetivePaintballSections = () => {
         <div className="flex flex-col gap-6 lg:flex-row lg:items-start lg:justify-between lg:gap-10">
           <MotionReveal className="max-w-4xl">
             <SectionHeading
-              title="Built to Power the Future of Competitive Paintball"
-              description="Discover paintball arenas, book sessions instantly, join matches with other players, and climb the global rankings all in one seamless experience."
+              title={dict.title}
+              description={dict.description}
               className="mx-0 max-w-4xl text-left"
               descriptionClassName="max-w-3xl"
             />
@@ -177,7 +148,7 @@ const CompetetivePaintballSections = () => {
         </div>
 
         <MotionStagger className="mt-12 flex snap-x snap-mandatory gap-4 overflow-x-auto overflow-y-visible pb-8 pt-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:gap-5 lg:gap-6 lg:pt-6">
-          {testimonials.map((testimonial, index) => (
+          {testimonials.map((testimonial: any, index: number) => (
             <MotionStaggerItem
               key={`${testimonial.name}-${testimonial.location}`}
               className="flex-none snap-center basis-[82%] px-2 sm:basis-[70%] sm:px-3 md:basis-[52%] lg:basis-[40%] xl:basis-[32%]"
@@ -220,7 +191,7 @@ const CompetetivePaintballSections = () => {
             type="button"
             className="inline-flex items-center gap-2 rounded-full bg-[#c90f18] px-5 py-3 text-sm font-semibold text-white shadow-[0_16px_32px_rgba(201,15,24,0.28)] transition-transform hover:-translate-y-0.5"
           >
-            Share your experience
+            {dict.share_experience}
           </button>
         </MotionReveal>
       </div>

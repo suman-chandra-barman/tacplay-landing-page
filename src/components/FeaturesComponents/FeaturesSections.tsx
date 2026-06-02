@@ -17,52 +17,21 @@ import {
   MotionStaggerItem,
 } from "@/components/CommonComponents/MotionReveal";
 
-const features = [
-  {
-    title: "Field & Arena Management",
-    description:
-      "Create and manage your paintball field profile, upload images, define booking rules, and keep your arena ready for players.",
-    icon: MapPinned,
-    iconClassName: "bg-emerald-500/15 text-emerald-400",
-  },
-  {
-    title: "Session Scheduling",
-    description:
-      "Create ranked or social sessions, set match times, manage player slots, and keep your calendar organized directly in the platform.",
-    icon: CalendarClock,
-    iconClassName: "bg-fuchsia-500/15 text-fuchsia-400",
-  },
-  {
-    title: "Notifications & Updates",
-    description:
-      "Receive instant notifications for booking confirmations, updates, cancellations, and subscription alerts.",
-    icon: BellRing,
-    iconClassName: "bg-blue-500/15 text-blue-400",
-  },
-  {
-    title: "Player Profiles & Teams",
-    description:
-      "Players can create profiles, join teams, track match history, and compete with others on the leaderboard.",
-    icon: Users,
-    iconClassName: "bg-orange-500/15 text-orange-400",
-  },
-  {
-    title: "Analytics & Performance Insights",
-    description:
-      "Track bookings, revenue, player activity, and session performance through a powerful analytics dashboard.",
-    icon: BarChart3,
-    iconClassName: "bg-violet-500/15 text-violet-400",
-  },
-  {
-    title: "Safety & Verification",
-    description:
-      "Verify players, manage rules, and surface the right controls so every field stays secure and ready for game day.",
-    icon: ShieldCheck,
-    iconClassName: "bg-rose-500/15 text-rose-400",
-  },
+const iconConfigs = [
+  { icon: MapPinned, iconClassName: "bg-emerald-500/15 text-emerald-400" },
+  { icon: CalendarClock, iconClassName: "bg-fuchsia-500/15 text-fuchsia-400" },
+  { icon: BellRing, iconClassName: "bg-blue-500/15 text-blue-400" },
+  { icon: Users, iconClassName: "bg-orange-500/15 text-orange-400" },
+  { icon: BarChart3, iconClassName: "bg-violet-500/15 text-violet-400" },
+  { icon: ShieldCheck, iconClassName: "bg-rose-500/15 text-rose-400" },
 ];
 
-const FeaturesSections = () => {
+const FeaturesSections = ({ dict }: { dict: any }) => {
+  const features = dict.items.map((item: any, index: number) => ({
+    ...item,
+    ...iconConfigs[index],
+  }));
+
   return (
     <section
       id="features"
@@ -78,8 +47,8 @@ const FeaturesSections = () => {
         {/* Section heading */}
         <MotionReveal>
           <SectionHeading
-            title="Platform Features"
-            description="Everything players and field owners need to organize matches, manage bookings, and keep the experience polished across every device."
+            title={dict.title}
+            description={dict.description}
             className="max-w-4xl text-center"
             descriptionClassName="max-w-3xl mx-auto"
           />

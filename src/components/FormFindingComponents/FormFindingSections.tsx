@@ -9,37 +9,17 @@ import {
   MotionStaggerItem,
 } from "@/components/CommonComponents/MotionReveal";
 
-const leftSteps = [
-  {
-    number: "1",
-    title: "Explore Fields",
-    description:
-      "Browse paintball arenas near you, view available sessions, and find the perfect match based on location and time.",
-  },
-  {
-    number: "2",
-    title: "Choose a Session",
-    description:
-      "Check session details including match type, available slots, and team requirements before joining the game.",
-  },
-];
+const FormFindingSections = ({ dict }: { dict: any }) => {
+  // Split localized steps into left and right steps
+  const leftSteps = dict.steps.slice(0, 2).map((step: any, index: number) => ({
+    ...step,
+    number: String(index + 1),
+  }));
+  const rightSteps = dict.steps.slice(2, 4).map((step: any, index: number) => ({
+    ...step,
+    number: String(index + 3),
+  }));
 
-const rightSteps = [
-  {
-    number: "3",
-    title: "Book Your Spot",
-    description:
-      "Secure your place in seconds with quick booking and instant confirmation for your selected session.",
-  },
-  {
-    number: "4",
-    title: "Play & Climb the Rankings",
-    description:
-      "Compete in matches, track your performance, and move up the leaderboard as you win ranked games.",
-  },
-];
-
-const FormFindingSections = () => {
   return (
     <section className="relative w-full overflow-hidden py-16 sm:py-20 lg:py-28">
       
@@ -47,8 +27,8 @@ const FormFindingSections = () => {
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <MotionReveal>
           <SectionHeading
-            title="From Finding a Field to Winning the Match - Here’s How"
-            description="Discover paintball arenas, book sessions instantly, join matches with other players, and climb the global rankings all in one seamless experience."
+            title={dict.title}
+            description={dict.description}
             className="max-w-4xl text-center"
             descriptionClassName="max-w-4xl mx-auto"
           />
@@ -65,7 +45,7 @@ const FormFindingSections = () => {
                 aria-hidden="true"
                 className="pointer-events-none absolute -right-2 top-44 hidden  h-100 w-auto md:block xl:h-70"
               />
-              {leftSteps.map((step, index) => (
+              {leftSteps.map((step: any, index: number) => (
                 <MotionStaggerItem key={step.number}>
                   <article
                     className={`relative md:mr-14 rounded-[1.75rem] border border-white/10 bg-[linear-gradient(180deg,rgba(16,18,30,0.98)_0%,rgba(10,11,18,0.98)_100%)] p-5 shadow-[0_20px_60px_rgba(0,0,0,0.26)] sm:p-6 ${index === 0 ? "md:mt-6" : "md:mt-1"}`}
@@ -110,7 +90,7 @@ const FormFindingSections = () => {
                 aria-hidden="true"
                 className="pointer-events-none absolute -left-2 top-44 hidden h-100 w-auto md:block xl:h-70"
               />
-              {rightSteps.map((step, index) => (
+              {rightSteps.map((step: any, index: number) => (
                 <MotionStaggerItem key={step.number}>
                   <article
                     className={`relative md:ml-14 rounded-[1.75rem] border border-white/10 bg-[linear-gradient(180deg,rgba(16,18,30,0.98)_0%,rgba(10,11,18,0.98)_100%)] p-5 shadow-[0_20px_60px_rgba(0,0,0,0.26)] sm:p-6 ${index === 0 ? "md:mt-1" : "md:mt-6"}`}
