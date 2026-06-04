@@ -1,4 +1,3 @@
-/* eslint-disable @typescript-eslint/no-explicit-any */
 /** @format */
 
 "use client";
@@ -92,7 +91,7 @@ const DownloadSections = ({ dict }: { dict: any }) => {
             {/* decorative bottom curve under the phone mockup */}
             <div className="relative w-full max-w-[320px] sm:max-w-[540px] md:max-w-[700px] lg:max-w-[900px] xl:max-w-[1000px]">
               <Image
-                src="/images/download.png"
+                src="/images/download.svg"
                 alt="TACPLAY app screens — map, dashboard, and settings"
                 width={1000}
                 height={1200}
