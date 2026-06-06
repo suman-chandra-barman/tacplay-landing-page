@@ -8,6 +8,7 @@ import {
   MotionStaggerItem,
 } from "@/components/CommonComponents/MotionReveal";
 import googlePlay from "../../../public/images/playstore-icon.svg";
+import Link from "next/link";
 
 const HeroSection = ({ dict }: { dict: any }) => {
   return (
@@ -85,8 +86,8 @@ const HeroSection = ({ dict }: { dict: any }) => {
               </a>
             </MotionStaggerItem>
             <MotionStaggerItem>
-              <a
-                href="#"
+              <Link
+                href="https://play.google.com/store/apps/details?id=com.tacplay.eu&pcampaignid=web_share"
                 className="flex h-14 w-full items-center justify-center gap-3 rounded-2xl border border-white/15 bg-[#0f1222] px-5 text-left text-white shadow-[0_10px_24px_rgba(0,0,0,0.32)] transition-transform duration-200 hover:-translate-y-0.5 hover:bg-[#171b31] sm:w-40"
                 aria-label="Get it on Google Play"
               >
@@ -100,7 +101,7 @@ const HeroSection = ({ dict }: { dict: any }) => {
                   <span className="text-[10px] text-white/70">{dict.get_it_on}</span>
                   <span className="text-xs font-semibold">{dict.google_play}</span>
                 </span>
-              </a>
+              </Link>
             </MotionStaggerItem>
           </MotionStagger>
 

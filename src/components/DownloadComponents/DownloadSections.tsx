@@ -5,6 +5,7 @@
 import Image from "next/image";
 import SectionHeading from "@/components/CommonComponents/SectionHeading";
 import { MotionReveal } from "@/components/CommonComponents/MotionReveal";
+import Link from "next/link";
 
 const DownloadSections = ({ dict }: { dict: any }) => {
   return (
@@ -50,8 +51,8 @@ const DownloadSections = ({ dict }: { dict: any }) => {
             </a>
 
             {/* Google Play */}
-            <a
-              href="#"
+            <Link
+              href="https://play.google.com/store/apps/details?id=com.tacplay.eu&pcampaignid=web_share"
               className="inline-flex items-center gap-3 rounded-xl border border-white/10 bg-white/5 px-5 py-3 backdrop-blur-sm transition-all duration-200 hover:bg-white/10 hover:border-white/20"
             >
               {/* Google Play Icon SVG */}
@@ -69,7 +70,7 @@ const DownloadSections = ({ dict }: { dict: any }) => {
                   {dict.google_play}
                 </div>
               </div>
-            </a>
+            </Link>
           </div>
         </MotionReveal>
 
