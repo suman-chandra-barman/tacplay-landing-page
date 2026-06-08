@@ -185,15 +185,6 @@ const CompetetivePaintballSections = ({ dict }: { dict: any }) => {
             </MotionStaggerItem>
           ))}
         </MotionStagger>
-
-        <MotionReveal delay={0.1} className="mt-10 flex justify-center">
-          <button
-            type="button"
-            className="inline-flex items-center gap-2 rounded-full bg-[#c90f18] px-5 py-3 text-sm font-semibold text-white shadow-[0_16px_32px_rgba(201,15,24,0.28)] transition-transform hover:-translate-y-0.5"
-          >
-            {dict.share_experience}
-          </button>
-        </MotionReveal>
       </div>
     </section>
   );
