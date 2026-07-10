@@ -29,12 +29,12 @@ const DownloadSections = ({ dict }: { dict: any }) => {
           <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
             {/* App Store */}
             <a
-              href="#"
+              href="https://apps.apple.com/us/app/tacplay-paintball/id6771684273"
               className="inline-flex items-center gap-3 rounded-xl border border-white/10 bg-white/5 px-5 py-3 backdrop-blur-sm transition-all duration-200 hover:bg-white/10 hover:border-white/20"
             >
               {/* Apple Icon SVG */}
               <svg
-                className="h-7 w-7 flex-shrink-0 fill-white"
+                className="h-7 w-7 shrink-0 fill-white"
                 viewBox="0 0 24 24"
                 xmlns="http://www.w3.org/2000/svg"
               >

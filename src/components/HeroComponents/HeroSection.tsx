@@ -74,14 +74,18 @@ const HeroSection = ({ dict }: { dict: any }) => {
           >
             <MotionStaggerItem>
               <a
-                href="#"
+                href="https://apps.apple.com/us/app/tacplay-paintball/id6771684273"
                 className="flex h-14 w-full items-center justify-center gap-3 rounded-2xl border border-white/15 bg-[#0f1222] px-5 text-left text-white shadow-[0_10px_24px_rgba(0,0,0,0.32)] transition-transform duration-200 hover:-translate-y-0.5 hover:bg-[#171b31] sm:w-40"
                 aria-label="Download on the App Store"
               >
                 <FaApple className="h-5 w-5" />
                 <span className="flex flex-col leading-none">
-                  <span className="text-[10px] text-white/70">{dict.download_on}</span>
-                  <span className="text-xs font-semibold">{dict.app_store}</span>
+                  <span className="text-[10px] text-white/70">
+                    {dict.download_on}
+                  </span>
+                  <span className="text-xs font-semibold">
+                    {dict.app_store}
+                  </span>
                 </span>
               </a>
             </MotionStaggerItem>
@@ -98,8 +102,12 @@ const HeroSection = ({ dict }: { dict: any }) => {
                   height={20}
                 />
                 <span className="flex flex-col leading-none">
-                  <span className="text-[10px] text-white/70">{dict.get_it_on}</span>
-                  <span className="text-xs font-semibold">{dict.google_play}</span>
+                  <span className="text-[10px] text-white/70">
+                    {dict.get_it_on}
+                  </span>
+                  <span className="text-xs font-semibold">
+                    {dict.google_play}
+                  </span>
                 </span>
               </Link>
             </MotionStaggerItem>
